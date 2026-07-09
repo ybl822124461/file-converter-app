@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>文件转换器</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-labelledby="title">
+        <div class="heading">
+          <div>
+            <p class="eyebrow">File Converter MVP</p>
+            <h1 id="title">文件转换器</h1>
+          </div>
+          <span class="badge">JPG / PNG / WEBP / PDF</span>
+        </div>
+
+        <form id="converterForm" class="panel">
+          <label id="dropZone" class="drop-zone" for="fileInput">
+            <input id="fileInput" name="file" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" />
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <strong>选择或拖入文件</strong>
+            <small>最大 25MB，支持 jpg、png、webp、pdf；多选图片可合并 PDF</small>
+          </label>
+
+          <div id="fileSummary" class="file-summary hidden">
+            <div id="previewPanel" class="preview-panel hidden">
+              <img id="previewImage" alt="文件预览" />
+            </div>
+            <div>
+              <span class="label">源文件</span>
+              <strong id="fileName"></strong>
+            </div>
+            <div>
+              <span class="label">源格式</span>
+              <strong id="sourceFormat"></strong>
+            </div>
+            <button id="removeFileButton" class="remove-file" type="button">移除</button>
+          </div>
+
+          <div class="controls">
+            <label class="field">
+              <span>目标格式</span>
+              <select id="targetFormat" disabled>
+                <option value="">先上传文件</option>
+              </select>
+            </label>
+            <button id="convertButton" type="submit" disabled>转换</button>
+          </div>
+        </form>
+
+        <section id="result" class="result hidden" aria-live="polite">
+          <div>
+            <span class="label">任务状态</span>
+            <strong id="taskStatus">等待转换</strong>
+          </div>
+          <a id="downloadLink" class="download hidden" href="#">下载结果</a>
+          <dl id="taskDetails" class="task-details hidden">
+            <div>
+              <dt>任务 ID</dt>
+              <dd id="taskId">-</dd>
+            </div>
+            <div>
+              <dt>目标格式</dt>
+              <dd id="taskTarget">-</dd>
+            </div>
+            <div>
+              <dt>有效期至</dt>
+              <dd id="taskExpiresAt">-</dd>
+            </div>
+          </dl>
+        </section>
+
+        <p id="message" class="message" role="status"></p>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
